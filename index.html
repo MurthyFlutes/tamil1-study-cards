@@ -49,6 +49,7 @@ footer{text-align:center;font-size:11px;color:#777;padding:0 8px 8px}
 <div id="gate"><form class="gbox" id="gf" autocomplete="off">
  <h1>தமிழ் – I · வினா விடை அட்டைகள்</h1>
  <p>படிப்புக் குழுவுக்கு மட்டும் · கடவுச்சொல் உள்ளிடவும்</p>
+ <div id="win" style="font-weight:700;color:#1f4e79;margin:0 0 14px;font-size:15px"></div>
  <input id="pw" type="password" placeholder="கடவுச்சொல்" autocomplete="off" autocapitalize="off" spellcheck="false">
  <button id="go" type="submit">திற</button>
  <div id="err"></div>
@@ -71,6 +72,16 @@ const LABEL={'அ':'பிரிவு அ','ஆ':'பிரிவு ஆ','இ'
 let DECKS=[],d=0,sec='all',list=[],i=0;
 const $=id=>document.getElementById(id),card=$('card');
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const START=Date.parse('2026-12-02T07:30:00+05:30'),END=Date.parse('2026-12-04T07:30:00+05:30');
+let off=0;const now=()=>Date.now()+off;
+const fmt=t=>new Date(t).toLocaleString('ta-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',hour12:true});
+function state(){const n=now();return n<START?'early':n>=END?'late':'open'}
+function paint(){const s=state();$('pw').style.display=$('go').style.display=s==='open'?'':'none';
+ $('win').textContent=s==='early'?'திறக்கும் நேரம்: '+fmt(START):s==='late'?'அணுகல் நேரம் முடிந்தது':'திறந்திருக்கும் நேரம்: '+fmt(END)+' வரை';
+ if(s!=='open'){$('err').textContent='';if($('app').style.display==='flex')lock()}}
+function lock(){DECKS=[];list=[];$('fc').innerHTML='';$('bc').innerHTML='';$('app').style.display='none';$('gate').style.display='flex';$('go').disabled=false;paint()}
+async function sync(){try{const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'});const dh=r.headers.get('date');if(dh)off=Date.parse(dh)-Date.now()}catch(e){}paint()}
+sync();setInterval(paint,20000);setInterval(sync,300000);
 async function decrypt(pw){
  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(P.s),iterations:P.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -78,7 +89,7 @@ async function decrypt(pw){
  return JSON.parse(new TextDecoder().decode(pt));
 }
 $('gf').addEventListener('submit',async e=>{
- e.preventDefault();const pw=$('pw').value;if(!pw)return;
+ e.preventDefault();if(state()!=='open'){paint();return}const pw=$('pw').value;if(!pw)return;
  $('go').disabled=true;$('err').textContent='சரிபார்க்கிறது…';
  try{const data=await decrypt(pw);DECKS=data.decks;$('pw').value='';$('gate').style.display='none';$('app').style.display='flex';loadDeck(0)}
  catch(x){$('err').textContent='கடவுச்சொல் தவறு';$('go').disabled=false}
