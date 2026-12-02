@@ -45,7 +45,7 @@ nav button:disabled{opacity:.35}
 #pos{min-width:76px;text-align:center;font-weight:600}
 footer{text-align:center;font-size:11px;color:#777;padding:0 8px 8px}
 @media print{body{display:none}}
-</style></head><body oncontextmenu="return false">
+.spk{border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.18);color:#fff;border-radius:12px;padding:2px 9px;font-size:12px;margin-right:8px;font-family:inherit;cursor:pointer}</style></head><body oncontextmenu="return false">
 <div id="gate"><form class="gbox" id="gf" autocomplete="off">
  <h1>தமிழ் – I · வினா விடை அட்டைகள்</h1>
  <p>படிப்புக் குழுவுக்கு மட்டும் · கடவுச்சொல் உள்ளிடவும்</p>
@@ -59,10 +59,10 @@ footer{text-align:center;font-size:11px;color:#777;padding:0 8px 8px}
 <div class="tabs" id="papers"></div>
 <div class="tabs" id="tabs"></div>
 <div class="stage"><div class="card" id="card">
- <div class="face front"><div class="tag"><span id="ft"></span><span>வினா</span></div><div class="content" id="fc"></div><div class="hint">தொட்டு விடையைப் பார்க்க</div></div>
- <div class="face back"><div class="tag"><span id="bt"></span><span>விடை</span></div><div class="content" id="bc"></div><div class="hint">தொட்டு வினாவுக்குத் திரும்ப</div></div>
+ <div class="face front"><div class="tag"><span id="ft"></span><span><button class="spk" data-s="fc">🔊 கேள்</button>வினா</span></div><div class="content" id="fc"></div><div class="hint">தொட்டு விடையைப் பார்க்க</div></div>
+ <div class="face back"><div class="tag"><span id="bt"></span><span><button class="spk" data-s="bc">🔊 கேள்</button>விடை</span></div><div class="content" id="bc"></div><div class="hint">தொட்டு வினாவுக்குத் திரும்ப</div></div>
 </div></div>
-<nav><button id="prev">‹ முன்</button><span id="pos"></span><button id="next">அடுத்து ›</button></nav>
+<nav><button id="auto" style="font-size:12px;padding:8px 10px;background:#1f4e79">🔊 தானியங்கி: நிறுத்தம்</button><button id="prev">‹ முன்</button><span id="pos"></span><button id="next">அடுத்து ›</button></nav>
 <footer>வகுப்புத் தோழர்களுக்கு இலவசம் · விற்பனைக்கு அன்று · பார்வைக்கு மட்டும்</footer>
 </div>
 <script>
@@ -79,7 +79,7 @@ function state(){const n=now();return n<START?'early':n>=END?'late':'open'}
 function paint(){const s=state();
  $('win').textContent=s==='early'?'திறக்கும் நேரம்: '+fmt(START):s==='late'?'அணுகல் நேரம் முடிந்தது':'திறந்திருக்கும் நேரம்: '+fmt(END)+' வரை';
  if(s!=='open'&&!ADMIN&&$('app').style.display==='flex')lock()}
-function lock(){ADMIN=false;DECKS=[];list=[];$('fc').innerHTML='';$('bc').innerHTML='';$('app').style.display='none';$('gate').style.display='flex';$('go').disabled=false;paint()}
+function lock(){stopSpeak();ADMIN=false;DECKS=[];list=[];$('fc').innerHTML='';$('bc').innerHTML='';$('app').style.display='none';$('gate').style.display='flex';$('go').disabled=false;paint()}
 async function sync(){try{const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'});const dh=r.headers.get('date');if(dh)off=Date.parse(dh)-Date.now()}catch(e){}paint()}
 sync();setInterval(paint,20000);setInterval(sync,300000);
 
@@ -105,11 +105,11 @@ $('gf').addEventListener('submit',async e=>{
 function papers(){const t=$('papers');t.innerHTML='';DECKS.forEach((k,n)=>{const b=document.createElement('button');b.textContent=k.t;b.className='pp'+(n===d?' on':'');b.onclick=()=>loadDeck(n);t.appendChild(b)})}
 function loadDeck(n){d=n;sec='all';list=DECKS[d].cards.slice();i=0;$('dt').textContent='தமிழ் – I · '+DECKS[d].deck;papers();tabs();show(false)}
 function tabs(){const t=$('tabs');t.innerHTML='';Object.keys(SECS).forEach(k=>{const b=document.createElement('button');b.textContent=SECS[k];if(k===sec)b.className='on';b.onclick=()=>{sec=k;list=k==='all'?DECKS[d].cards.slice():DECKS[d].cards.filter(c=>c.sec===k);i=0;tabs();show(false)};t.appendChild(b)})}
-function show(anim){const c=list[i];if(!c)return;card.classList.remove('flip');
- const go=()=>{$('ft').textContent=$('bt').textContent=LABEL[c.sec]+' · '+c.no;$('fc').innerHTML=c.front;$('bc').innerHTML=c.back;$('bc').scrollTop=0;$('pos').textContent=(i+1)+' / '+list.length;$('prev').disabled=i===0;$('next').disabled=i===list.length-1};
+function show(anim){stopSpeak();const c=list[i];if(!c)return;card.classList.remove('flip');
+ const go=()=>{$('ft').textContent=$('bt').textContent=LABEL[c.sec]+' · '+c.no;$('fc').innerHTML=c.front;$('bc').innerHTML=c.back;$('bc').scrollTop=0;$('pos').textContent=(i+1)+' / '+list.length;$('prev').disabled=i===0;$('next').disabled=i===list.length-1;if(AUTO)autoRead()};
  if(anim){setTimeout(go,200)}else go()}
 function step(n){const k=i+n;if(k<0||k>=list.length)return;i=k;show(true)}
-function flip(){card.classList.toggle('flip')}
+function flip(){stopSpeak();card.classList.toggle('flip');if(AUTO)autoRead()}
 card.addEventListener('click',flip);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 document.addEventListener('keydown',e=>{
@@ -120,4 +120,15 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('selectstart',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});
 let sx=null;card.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 card.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60){step(dx<0?1:-1)}});
-</script></body></html>
+let AUTO=true;try{AUTO=localStorage.getItem('ta1auto')!=='0'}catch(e){}
+function paintAuto(){document.getElementById('auto').textContent=AUTO?'🔊 தானியங்கி: இயக்கம்':'🔊 தானியங்கி: நிறுத்தம்'}
+function autoRead(){const k=card.classList.contains('flip')?'bc':'fc';speak(k,document.querySelector('.spk[data-s='+k+']'))}
+document.getElementById('auto').onclick=()=>{AUTO=!AUTO;try{localStorage.setItem('ta1auto',AUTO?'1':'0')}catch(e){}paintAuto();stopSpeak();if(AUTO)autoRead()};paintAuto();
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.spk').forEach(b=>b.textContent='🔊 கேள்')}
+function speak(id,btn){if(!('speechSynthesis' in window)){alert('இந்த போனில் ஒலி ஆதரவு இல்லை');return}
+ if(btn.textContent.indexOf('நிறுத்து')>-1){stopSpeak();return}stopSpeak();
+ const parts=document.getElementById(id).innerText.replace(/\s+/g,' ').trim().split(/(?<=[.?!:;])\s+/).filter(Boolean);if(!parts.length)return;
+ btn.textContent='⏹ நிறுத்து';
+ parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);u.lang='ta-IN';u.rate=.9;if(k===parts.length-1){u.onend=u.onerror=()=>{btn.textContent='🔊 கேள்'}}speechSynthesis.speak(u)})}
+document.querySelectorAll('.spk').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();speak(b.dataset.s,b)}));
+document.addEventListener('click',()=>{try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}},{once:true});</script></body></html>
