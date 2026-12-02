@@ -1,0 +1,31 @@
+name: close-tamil1-cards
+# One-time close: after 2026-12-04 07:30 IST (= 02:00 UTC) the student page is replaced
+# by a closed page and the live-session key is deleted from Firebase. Idempotent.
+on:
+  schedule:
+    - cron: '*/10 * 4-6 12 *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Close after cutoff
+        env:
+          DB: https://english1-cards-default-rtdb.asia-southeast1.firebasedatabase.app
+        run: |
+          now=$(date -u +%s)
+          cutoff=$(date -u -d '2026-12-04T02:00:00Z' +%s)
+          if [ "$now" -lt "$cutoff" ]; then echo "Before cutoff - nothing to do"; exit 0; fi
+          echo "Deleting live-session key"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X DELETE "$DB/cards_ta/live.json")
+          echo "Firebase DELETE status: $code"
+          if grep -q 'CLOSED-MARKER' index.html; then echo "Already closed"; exit 0; fi
+          cp .closer/closed.html index.html
+          git config user.name "close-bot"
+          git config user.email "close-bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "Close Tamil-I cards after 2026-12-04 07:30 IST"
+          git push
