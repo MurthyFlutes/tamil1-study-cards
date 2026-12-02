@@ -24,8 +24,11 @@ jobs:
           echo "Firebase DELETE status: $code"
           if grep -q 'CLOSED-MARKER' index.html; then echo "Already closed"; exit 0; fi
           cp .closer/closed.html index.html
+          cp .closer/closed.html admin.html
+          cp .closer/closed.html handbook.html
+          git rm -q -f --ignore-unmatch hb.bin
           git config user.name "close-bot"
           git config user.email "close-bot@users.noreply.github.com"
-          git add index.html
+          git add -A
           git commit -m "Close Tamil-I cards after 2026-12-04 07:30 IST"
           git push
