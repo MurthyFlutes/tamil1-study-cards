@@ -172,7 +172,7 @@ function loadVoices(){let all=[];try{all=speechSynthesis.getVoices()||[]}catch(e
  if(!VOICES.length){s.style.display='none';VCHOICE=null;return}
  let saved=null;try{saved=localStorage.getItem('ta1voice')}catch(e){}
  VOICES.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name.replace(/Microsoft |Google /,'')+' ('+v.lang+')';s.appendChild(o)});
- VCHOICE=VOICES.find(v=>v.voiceURI===saved)||VOICES[0];s.value=VCHOICE.voiceURI;s.style.display=''}
+ VCHOICE=VOICES.find(v=>v.voiceURI===saved)||VOICES[0];s.value=VCHOICE.voiceURI;s.style.display='none'}
 document.getElementById('vsel').onchange=e=>{VCHOICE=VOICES.find(v=>v.voiceURI===e.target.value)||null;try{localStorage.setItem('ta1voice',e.target.value)}catch(x){}};
 try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}loadVoices();
 function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.spk').forEach(b=>b.textContent='🔊 கேள்')}
