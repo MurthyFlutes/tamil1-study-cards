@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>தமிழ் – I கையேடு · படிப்புக் குழு</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input{-webkit-user-select:text;user-select:text}
+html,body{margin:0;min-height:100%;background:#e9e1d8;font-family:'Noto Sans Tamil','Nirmala UI',sans-serif;color:#1a1a1a}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.gbox{background:#fffaf4;border:3px solid #8a2c0d;border-radius:16px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.gbox h1{font-size:21px;color:#8a2c0d;margin:0 0 6px}.gbox p{margin:4px 0 16px;color:#555;font-size:14px;line-height:1.6}
+.gbox input{width:100%;font-size:20px;padding:10px 12px;border:2px solid #d9c4b0;border-radius:10px;text-align:center;font-family:inherit;margin-bottom:12px}
+.gbox button{width:100%;border:0;background:#8a2c0d;color:#fff;border-radius:22px;padding:11px;font-weight:700;font-size:17px;font-family:inherit;cursor:pointer}
+.gbox button:disabled{opacity:.5}
+#err{color:#b3261e;font-size:14px;min-height:20px;margin-top:10px}
+#win{font-weight:700;color:#1f4e79;margin:0 0 14px;font-size:15px}
+#app{display:none}
+header{position:sticky;top:0;z-index:5;background:#8a2c0d;color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+header b{font-size:16px}
+#pages{max-width:900px;margin:0 auto;padding:8px}
+.pg{background:#fff;margin:0 auto 10px;box-shadow:0 2px 8px rgba(0,0,0,.2);position:relative;width:100%}
+.pg canvas{width:100%;height:auto;display:block;pointer-events:none}
+.pg .n{position:absolute;right:6px;bottom:4px;font-size:11px;color:#999}
+#load{text-align:center;padding:40px 20px;color:#8a2c0d;font-weight:700}
+footer{text-align:center;font-size:11px;color:#777;padding:8px 8px 24px}
+@media print{body{display:none}}
+</style></head><body oncontextmenu="return false">
+<div id="gate"><form class="gbox" id="gf" autocomplete="off">
+ <h1>தமிழ் – I · தேர்வுக் கையேடு</h1>
+ <p>படிப்புக் குழுவுக்கு மட்டும் · உங்கள் தனிப்பட்ட குறியீட்டை உள்ளிடவும்<br>வினா விடை அட்டைகளில் பயன்படுத்தும் அதே குறியீடு; <b>ஒரே ஒரு போனில்</b> மட்டும்.</p>
+ <div id="win"></div>
+ <input id="pw" type="text" placeholder="உங்கள் குறியீடு (எ.கா. AB12-CD34-EF56)" autocomplete="off" autocapitalize="characters" spellcheck="false">
+ <button id="go" type="submit">திற</button>
+ <div id="err"></div>
+</form></div>
+<div id="app">
+<header><b>தமிழ் – I கையேடு</b><span id="pn"></span></header>
+<div id="load">கையேடு ஏற்றப்படுகிறது…</div>
+<div id="pages"></div>
+<footer>வகுப்புத் தோழர்களுக்கு இலவசம் · விற்பனைக்கு அன்று · பார்வைக்கு மட்டும்</footer>
+</div>
+<script>
+const P={"n":600000,"a":{"s":"6S0QNzzadjxsuDxLnMiCDw==","i":"8T5dVqq9BWJeTAzh","k":"wHYgD0Gl1JhOKJzYTpNLqZy3PDehpx0VdILwoKZGOGHaWDcCg3qgk299B606Ig3J"},"s":{"25WJ":{"s":"DdxSmc0LZFz3GYd1W1kc4Q==","i":"AKNju3zMJ1AZQiGA","k":"7FjbKKy9ZCkQZmXQ1QgQXpK4fNc6XmDAXlqISJQxiBlfgm05leeVc0XAWbO3XHJ5"},"2AJ2":{"s":"v4YFeN\u002Bq4WJ24omrNkh4iQ==","i":"s6q9XIiDg\u002BCs/L5s","k":"OqD3SN9nSmTqpZHUcT0fBTpdr7n0A/xOmid9U8ZHt1ask1czUEEQ1K9lI1iTkDDR"},"2N95":{"s":"4\u002BOYNaoaBNCs4ScFmw/90g==","i":"r8hSzj\u002BcO1hCsGut","k":"ZAKH0pKa6LimGMPpP5Ec5PaKS5rT/L1vDibUWNKk6paaWS7be7tySefoA7jrEvMO"},"2RTF":{"s":"2FmNiE7s15ZBicsIuWt0GQ==","i":"1CymDiWefsDOZjCz","k":"\u002B7wnH2RHWyN\u002Bk1VUa3oc5baYMlgDJFINvwOzNdG8EdaRzsVAZVraU\u002BKiuRzqNv8R"},"3BGN":{"s":"v64DZheWWf\u002BNAUK6fQphxA==","i":"f\u002Bkvn7mdqLoD7ih\u002B","k":"DOAOt3ugYR0y5zdg5qQEd7xW6/pd1OZD4FCNaoecZg3qcyTly23YfOJjEvNH5jHn"},"3E6G":{"s":"24CUNKbjP0N4FqmPoQp82A==","i":"kuv3KjLIN9iAPUnO","k":"Ta6yq/WI7uZlZGknxDAVqU1\u002B8hV6nJLfQNkMNj2QbDpRhZZsrjDDuhowQcqxRWWW"},"3EJF":{"s":"kmP2cN5QvZZ2YyW6\u002B2IbYA==","i":"Mzlo4cg2n0JfxenJ","k":"xH5MockU7YYbQEU93WQ33vDEn/YSEo7ukwCOsJQZJe\u002BCR43ap6m1lO/MgQRzHeIr"},"3Q4Y":{"s":"W8bxD1W375FSJWl6mpkgrg==","i":"7v0PrmYFjUEJ/zju","k":"gXbVd67a7212YLlJJ3JemKCufm6/NtV2AAT3oMBJAdbCtZ0esjIYtOS\u002BuHJkshjv"},"3Z9A":{"s":"Fv8G3R1DPLX2WQLtcoCCag==","i":"tUGdAmbpq8bZ/62t","k":"w0bRgO64JqVbW3Qlc/BQSj8WMJH\u002BVYzt5jPL\u002B01RvxB2mZf88yGIkwpp2rE3n6FO"},"4F76":{"s":"rvoovIWmOx3xOaVc1l4ClA==","i":"ONxUK8S1Vo83NIR6","k":"DKeUVLXmL6jq1GMtZtoeN2ayEdfZK9OSvB4ftCJ57kOVK7tMNY\u002B3sD5\u002BARhdEtUo"},"4RV3":{"s":"qI98zjsicoa6w8IToWCBng==","i":"FMFazZSEWm86DzUr","k":"XyTNjtVFcKHMdopAGi7OsaqclbjJElNYabE9aUwc8fi4aCXGJuTfDp5gy/HU13rO"},"5BPS":{"s":"PK6Ds4jKsouFiu6aqUwZ3Q==","i":"YXh6iFhduT7aPDDb","k":"G7BCeXXJ/CcUN9gwt91SabxgApcpxLpBxoaKiDvehg2hLBwMoRS/M4MjzBNGJZ6h"},"5VKS":{"s":"sW50H/pEq0NWpmDhCcoUoA==","i":"B4OIyxOdYmz5v5hq","k":"26zTNaTqy3wKevHib7eDtZ2J\u002BR5\u002BlVpTm\u002B1GaLwnN/dOkYdfG/q8INGmPHSLPT8R"},"5X57":{"s":"cu27MsgRVOB4fgIhuYrzeA==","i":"swYnk5NkFhYyRsnU","k":"VDV9gq8lgVW3q93Kos3WVuXsSkXJVULc4XpUNfNsUnLPCY5BEPalJ\u002BNTNkWpXjgS"},"6VEN":{"s":"MKsygIFT64cG/cPcTjGZig==","i":"vBbyP4/xhi3Epy39","k":"I4QFfwKA4tvMzdDutrT\u002BcGXaSSizyitXMeSDiNHQP3Ff8DvqgdJ9zb7RJYzIEcNO"},"74AJ":{"s":"uJnYwwyZ69K7Oe1dQEHdgw==","i":"T\u002BBuNXyHGfE11dc3","k":"p5EnEF4gZCLDHO\u002BbN5xPdSSksLoxZv3oYtViyHULVGOnzxF1tVMuglL1mnBxBwhh"},"7M29":{"s":"rjB4GpJ72Zq2BuzHa5E7YA==","i":"oop9aB0Fy5UEI1g6","k":"weZ\u002Brnd30GA2dLXoISgmsoyyR69eoYtuxgqKJCVhb5BRGWXm99eKSEblUrAen1Jl"},"7YEN":{"s":"Hjbw1dDtGT0ibRXdprWGUA==","i":"wB1RA/QwbQ0vtqKP","k":"iSTw1Q17N5XZW5DaDAxA5U5sVT04\u002BrPF6pJslRNA7R0hHWxQ18o0t2432gvR7tdc"},"8CWD":{"s":"DBH\u002BVCtk/72rvI0bYVcvkg==","i":"86\u002BFvUBf4/IfTqoX","k":"BsssV4si2r6i49N9fd1OOX2hBvW5pcdU9u5HdG9P7t\u002BjkwgVf7\u002BbijDrpwMMUnNF"},"8ESM":{"s":"AML2GyBB408p7fHsaqmwbA==","i":"DaU/NAaoodYa7/Bl","k":"ECc\u002BleMbKVLNKQwymhF9BGYLNoE5UemyHc8p2vlKHgmLbg3B91lgveKYZ26UciTp"},"8TW5":{"s":"pbovV5BGbE6JID8dALkJ6g==","i":"PSV0IlHA5RjjKUTE","k":"rFFUN82G1j3taGkATtD6d4tZ3FG0/yextYmmZzN2FsjdmEIQuIJiXSJdiKi\u002Bwd4n"},"9CHA":{"s":"JQYOSvLGNKP57bsN/8sgRg==","i":"B3MwttmKaP8t4zHB","k":"Ld8nCQiK39hzqtOV2chYZVFfqK2bHgH35Z1MUTWxqXVjV\u002BKnScyBbtEA0VdNfWnq"},"9JBJ":{"s":"HnNhAaTC\u002BrSXWphFBCqn\u002Bg==","i":"Sv2OV5\u002BBrnGNcy/J","k":"NNuAYNANcVKfwjmvSVpmI0z5Nytyo5prV9y21/tP1losLtoONlyzFlsiLa0rEJjU"},"A65Z":{"s":"zBSTzljX9b4OD2qDtxxwsA==","i":"MP8GzKEl6n9GNjIX","k":"EhlmTkywxRloS9E8cJZnCTBnlauLaTGmnexDAXxNXLcymVX9ZaEY\u002BCV379pXwjXG"},"AGUJ":{"s":"I11O9dBOSf7Vch1fOWbaug==","i":"GQk3ygK08mQJfyG5","k":"\u002BVUTTSQArwIcDpF4HvAwtTj9uexX/CEysZhziHKnFggOwh7c\u002BomKUUjkhletzI1D"},"AK5F":{"s":"zFp1l\u002BO5AMwE17LQbDZ2uA==","i":"KtB/kYKw3CaUOxev","k":"Fv2UKgevhzGid3/8CrntRkWHoNxh8Rs/j0Nx22h29A7qIpAHyWYn9cNN\u002Byjnu36B"},"C4BR":{"s":"K1Ap4WzwzaGOdR4ghxCM9Q==","i":"fr/Uvhl\u002B2qUGi8zl","k":"NcD5YoNOJ61KTOQ6r3opAbHkjpXGa7i/4V9B1jw3vEwHJGapJ/sc2\u002BFdbcVmEofi"},"D5EE":{"s":"jHORiptPO0FBHTWDF03xQA==","i":"z7PxzryOm5kdICfX","k":"Q4yr0ETzvevFagmkNsO/uG5WDUi6izSRFvvuNTXE8stPJSPnG9vPnfRReCrihwtO"},"D8XH":{"s":"H3qIlBE8Uaa4SE7cypvTCg==","i":"0jCFX5lQovAxz1ip","k":"A3//3K351CEa/pntyJA0q2K9fB2JqOClbd6E4xKlNzZ7jjxF9BVjF3b0LLsCf5jS"},"DE83":{"s":"CQsvGim1ngCvSdYqpdEfgw==","i":"PC\u002BhotGTO8PtEtAX","k":"tzrPdBJTMSEoeEOkwAg5F1Jignfrh3tMNoOeBCHmfdaABLrmtqe27uHJI4IQTHrl"},"E2H5":{"s":"tffyJHZa5cbHtuF3kLgp/w==","i":"TxTAdcNbk9IoyxFn","k":"xaNbCPkZJtFhJT1F2u89gXdpQTAgY1P7i4tTIUTFJOLz00ZbdbCidXHbA1EZwfjT"},"E8YB":{"s":"OjdMV8Awk\u002BZlDR9WeMcFYA==","i":"Cs0sKQz1kKJETgHL","k":"ExUfgZBIHTY3dKb6GfKYW6LD\u002Bdry8vcQsOepEa/WRbBrbGiX6exV91QlgqKM4eiM"},"EQVE":{"s":"mjG8FVs8Vibu7iKfNsoaMw==","i":"hECK0OOzsq7jwd6Z","k":"9kD4UIUbw5vMuo\u002B8ZxgfpCz\u002Bta9xlI8cuE8KicCh2r88RvRie5BmOMfohdOzyAiK"},"ESC3":{"s":"GwEIpCySp0XHXyMd840/Fw==","i":"iDEc1JqWdbK\u002B8qaj","k":"g0xnacVdh5JzUBnIS64oMmyqGWc/XBxy1cZghUfkzCteOOXJettYapNSoMvVDM7o"},"ESMJ":{"s":"AVLwdiU3sLvuBtrskiGg/A==","i":"gwyIXWpc9dw6YO42","k":"pM8ubF/Yu5X2Kh9jO4zVCWfnrycFV/u/zdt0oVQOfuxcTGyqrOBqdx28taVuHRTV"},"F3B4":{"s":"wyU7OloRCcFdsN/quUa1Mg==","i":"dOobMHypN53A3B9a","k":"dkadxcYyHsuerzD\u002BHbedmTBlvp6cH2xyF3VZbHUNa5CJSN86Qw\u002BMGcV4tmEPFu5b"},"FMTW":{"s":"FbOjeuSXfO4eAv8iU8FQ/w==","i":"V3M/X3Fn2v\u002BS057P","k":"ZuT0V2J2B2X9GNv3W/kPWzq0lk\u002BkKbKBJi2wtheBmFYG\u002BcJc3mKG0bT43zvcRBPO"},"G93K":{"s":"z65ngckiUlGwr/qLIfZmGw==","i":"wC40sWoilAAc1rbs","k":"QTQxwJQ6CuvaemdDAhPzUMsjjKTlE9F/vmLpSyUvhZTpeD\u002BQd/ta6nx/meXhxrB7"},"GJW2":{"s":"G/ZlTIt6B/TEnolbz\u002Biy2w==","i":"Sof64nU5s\u002BARtci8","k":"f/LY6ZJR4257WM0KtESP3y5\u002BeQsSWEsre3ajhyLNwUkSYvWbl4klioFtop7nnc45"},"GPQF":{"s":"Y7xGc9GuFZ9RkKCtkhitvw==","i":"ntl/IVhSoCOizS2F","k":"aAGn3OBNqxfFTX\u002BYNsEIRJnzv80XUouJn0K/uPo/5wh7Emtn8fLrXaxEoG14Kez3"},"GTXS":{"s":"iu4IQ/YMfQ/SEkKAVznKOw==","i":"WJ8IminVMBNNqq9Q","k":"61B4qobRYILme1lxwNVtA8C\u002BmEoNjGSNm693e87WDpO5H0pAiN0j2CWk/0yBzN\u002BG"},"GUGB":{"s":"8fuHGDctQs/eve5RcYqKIg==","i":"VvQp\u002B6gmWj5Rpfgg","k":"SIP34hFG4DSTfQYMF\u002B6V/0pZsW3bmw97zyT60lDV0no6MHD1KjJ1\u002Bfancae1fHOY"},"HDWX":{"s":"Ym90cid6VBUhUkyKv\u002Bw6BA==","i":"w65VvH8tP0Tk9JwV","k":"N4hDs9gP53ctdI9OMyIgbX\u002BntcHsy\u002BUYmmM9JKPF7oPWaXh/j0xSziuOtmJgXcSu"},"HNZ9":{"s":"PwCDAUwMu1W1CaMZ6SxtcA==","i":"wDgMU1utzaVzs2A5","k":"QPixXt5dqiJvB0K7mnqB4HF3kX4E\u002BBt39wnLEPGOzFbj/shINI5knaHA4QzwZva5"},"HX9K":{"s":"9z5/tPmUpAvvi29tVgkexw==","i":"HILJ1ytGwTdlH\u002Bdb","k":"6MQc4hRsM1ip8zkk6kA6WVdIXiogAm5zPqJwndmWu/CCuHVIjvst9XBHV4RZ69o6"},"J4PJ":{"s":"VSGKIO2DO672wSxS0kGjyw==","i":"ZRqg5T/LN4\u002BND54k","k":"q0/cYnUh6\u002ByJHV4olUkk2q3biq7zEy98QQ8euK8r\u002B/jY\u002BBNzxgPh6UN6b2XmzVs7"},"J7B3":{"s":"z3NT4gkdOI29SkhyYsIg\u002BA==","i":"B02vNwL7c23koC97","k":"eKpySyamvaxblFeE4oVWACEiPSdyZ0wEglN1IE/tbk5tANY1LsGhuovnqjdHajMI"},"JWV8":{"s":"x4s\u002B2SI4Ob6C5Evc/DULeg==","i":"22F4ue3joVnWo6Ce","k":"Fg7VWNXCzV38y60Jtrnijy2srKfF\u002BXgxin6kKYBvXn1y4E2O39nj/wLVEc0x\u002BwoT"},"M5XV":{"s":"Ns\u002B8g/GjNIgE0fnHGwnphw==","i":"byqP7SLBM/ABZfUq","k":"KuVzGRU3X1TA3zAp0\u002BxkPfU/k/VF0aFudC3ewS9a02WvDiKDZWhOG1fjZX0lR4Z/"},"M8A2":{"s":"QUwbKr0XgRx\u002Bh5wUiDan5A==","i":"C2I9MPkYoztDtxaw","k":"wtUufuKbyZLAgh/hThSYhQbgSZlYE8EJmxUuhbukfxUR\u002BB9wGlDjCWV6DoyLXmnz"},"MAYX":{"s":"dSK7wJ/r6k61BnRzja3gNw==","i":"2x\u002BwWw8eUYpYJMVY","k":"/qg2Jwt0SZfpuTDczSCSBcoqg98tCIi2YqrH53/4sB9L6MXkUXC/Mt\u002BU8tRwWWmQ"},"MDD9":{"s":"xvSSRYbezZVBM4/aA3ZPfA==","i":"nXqoygH\u002BSK\u002BTS3bI","k":"FbiKtdazZzeqmViuauhhgd18g5UwtqwEV50R8Pb4XlBfPNc0Z2CdXIEF2Wq790OE"},"MFNG":{"s":"aokSmerUMs/Xg8q3yyh2Nw==","i":"cv6UKFxw8//wOQBX","k":"vcKpL8l3T8jiXuwoOox7Bpt91DyxfHzjAAL65REYJtUw9a3kzU8\u002BhLL753YUv\u002Bbw"},"N53E":{"s":"zDsvutBBuuu0\u002BRgyluwYDg==","i":"47LvOzgHLuHSaRlV","k":"1EBp8X\u002BV3MdviJCg51bPrK18/\u002BYe27L9N3WTyvbhg6mTjkCSsl6vspYC9LJ51cMR"},"P2JY":{"s":"zhRTeSuee/8aFbb75HMuWQ==","i":"bgO0AcbK10isW\u002B8f","k":"PccA9\u002BwjG\u002BLXV5ITPaQ8NNmokyGhxmIt75hqLR8BEYQYiKDztKydhTS6mcz9DSjA"},"PYPQ":{"s":"8DUWvta6w0Ua1uk3bOakFA==","i":"NHN/ZUW8m30ng8\u002BS","k":"wxj/enaPLvMcqknIR/ZWQ60iC8Y720flzjYuK42IC1aoRC6va4x0InbVcaIvoDyw"},"QAC8":{"s":"ycInStKUWdrWhFosk4lj4w==","i":"tLamjBBtRueKhBIu","k":"ySXsNd\u002BwtaonvIJp5rPNfyiyDhQCdZyxCvLxpYeiyPDehj72sI\u002BtUeAV5nDHBI7W"},"RUHU":{"s":"SkJ3T8YKn\u002BOaeqH2JI9q2Q==","i":"CJB2IAjFphg6/tzn","k":"l71pSSwQsL\u002B7/fyxE\u002B3s49XoJTVD3NWd\u002B4KAyuzvrDjmmJ2kMxcnfn/kY1p3IJfF"},"SKX6":{"s":"RlJFiJ5CPWvlk8Gj3X50Pw==","i":"ns\u002B4lW7gZ\u002BIIdf5o","k":"CheYyWev0LtpZzFWYuer6EIsH8quh69DJQxbXa3HtVQDAgnE5eRk6u4Bgpci4f/6"},"SP7Z":{"s":"ulOq3FCgNdUSgbZwuYkYxQ==","i":"TmDlQA59AAMKthWL","k":"E1cZopYjDolyit0b5\u002BKjDOKl9oRMPEZ4KEwbqKEavVz1wXK5sblLQJzKE\u002BZNHGkC"},"T3RW":{"s":"bHOVlmkvuLNtS06PO6bHuA==","i":"UhD7CG5keMybQi8t","k":"fjNlGo/2Xg7yHgw6\u002BXEKxdStrUavhU77cD/6NtucM421JJf\u002BERlKFkklk3R2K4zJ"},"T6KR":{"s":"LrEEYyxfS2lVtkS\u002B\u002BOxXgw==","i":"TtUDKbaqH0OwXKLZ","k":"dK9E4RrfmYcw3128HhzHcvJMMGyPdEUYivtfczZXvN8DEpPvC\u002BzCUz0LxU0Dd8jO"},"TV7N":{"s":"cHpNTMZR0AIfU7tKFhmD1g==","i":"Lqkx8dc\u002BiOznH3fC","k":"2qw/IbdAy4ptVwdiOE22BxV4aOC/WdAmZjnBuZiSrwrYDo1INtBMOl6U3A8aoWa4"},"U7ZE":{"s":"mcCBItrtbQK4mgNfOJCPVQ==","i":"FriDbazmsQBbg\u002BTV","k":"H0mAB4VCB4RhTh9iTeAn4VIUPLCepfjIuSsz4fWQEHSvpm90IcBQKu978DScEddi"},"W8AF":{"s":"lrFQK7QdowPV50y6Xq4klA==","i":"sX8834BXuQFgAtnT","k":"UBVT2y0TD2NkNkyY88Ez4VdraeIeKZacHfwi9g3/cQFeZ0tAFx6EfO24DKJyeC3y"},"W8DW":{"s":"A10EFmysO00Dza8CVmiGeQ==","i":"f\u002BSlxiPGwPUr2fEW","k":"G9uazEUFLC9wuxgxDNLpSfhu65BcFH/y4YAurL46ZLlAhPBRlc7O\u002B62EUTiucCD2"},"WEJ4":{"s":"SJF\u002BY3GnKREPquoYHLpg/g==","i":"HuQX/fFRd5iYxi3Y","k":"A\u002BK\u002B3YoIoeI1TgzMqsXY64sE1V\u002BUrZMtQrj05UhQzLSrZcS9fxRR53DzdVOf5RXd"},"WJAU":{"s":"lTwU239L6C5D8zRL7j4VCQ==","i":"UmmYMEnC5LCIYxaL","k":"uHyshXljLFLanEkWqUYs4Pi5/iz7K/qaY9FYmtsswFMiJQ4nHN3E0Pc7YnHzBuxY"},"XGN3":{"s":"FClYyOjBwGp453GSii\u002Breg==","i":"hWMUG0qU1/G6ZYjj","k":"XmGiAoexKMfUfJ\u002BD\u002BzJ/eZ5XiuvJg3ZSKLV3UklDjFYn69rivKs82DKgC7hWp6oF"},"XRZU":{"s":"SG0s\u002ByZhDLWahBnD0TfUxg==","i":"DuMmn1/FcrVtZ5JQ","k":"UblWdkWGC8ZdTJraIl66IzFq0bJEooZWn0fx7y3rJQrEKusKhAC3RzknilIdaVks"},"Y52Z":{"s":"f9qndYA9W95LUVEth\u002BMoKQ==","i":"DG9FZYLqhBMfrRV8","k":"APH9fvyHZcj7vzXJU8RST5ZIiPvMC01OhgQTsCYfWY6tYx0B90hqbtoRUUJaifQP"},"YPK2":{"s":"Xb5xLv1MLgOMrj4XpKls4Q==","i":"kLpjx6VCF78o8\u002BBc","k":"nzIt3XIPZynM1PFMklCF/cUxsJWvoL19/RSiIQT\u002By0AQrnB8ud8qoooph845NKIc"},"YYH9":{"s":"oNllTKDdlSl0ziLeIuV1ew==","i":"wDxJ\u002BKqbEYfuwxsi","k":"muqvppTHviFK8kt3KRAugz1OnIaDaGpuZjXDX7tlEyOSqP/dOE70B3upjjd4h0YC"},"ZFSH":{"s":"PKPqYq34Szbabrd2vgblRg==","i":"yiDrpq2ccPSa7nCw","k":"YGlbzA4eHL8dlkjS/1ruvyPo8bs2q0VMdg3v5CUgCoqRqRogWPETluC2JeLkdD\u002By"},"ZYXY":{"s":"nvzaCr77i4LoSD4p6u7pCw==","i":"xsBRftyA1WTORXzg","k":"vn3AAD5KN8gbU/Ph3ZsE7pRI3gi5pG0khmbNtCaH8PZ08m7SEQw30imxX5ovVDFQ"}}};
+const DB='https://english1-cards-default-rtdb.asia-southeast1.firebasedatabase.app',LOCK=DB+'/cards_ta/lock/';
+const START=Date.parse('2026-12-01T00:00:00+05:30'),END=Date.parse('2026-12-04T07:30:00+05:30');
+const $=id=>document.getElementById(id);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=u=>Array.from(new Uint8Array(u),x=>x.toString(16).padStart(2,'0')).join('');
+let off=0,ADMIN=false,PDF=null,OBS=null;const now=()=>Date.now()+off;
+const fmt=t=>new Date(t).toLocaleString('ta-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',hour12:true});
+function state(){const n=now();return n<START?'early':n>=END?'late':'open'}
+function paint(){const s=state();$('win').textContent=s==='early'?'திறக்கும் நேரம்: '+fmt(START):s==='late'?'அணுகல் நேரம் முடிந்தது':'திறந்திருக்கும் நேரம்: '+fmt(END)+' வரை';
+ if(s!=='open'&&!ADMIN&&$('app').style.display==='block')lock()}
+function forget(){try{localStorage.removeItem('ta1hb');sessionStorage.removeItem('ta1hb')}catch(e){}}
+function lock(){forget();ADMIN=false;PDF=null;if(OBS)OBS.disconnect();$('pages').innerHTML='';$('app').style.display='none';$('gate').style.display='flex';$('go').disabled=false;paint()}
+async function sync(){try{const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'});const dh=r.headers.get('date');if(dh)off=Date.parse(dh)-Date.now()}catch(e){}paint()}
+sync();setInterval(paint,20000);setInterval(sync,300000);
+async function lockPath(code){return hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lock|'+code))).slice(0,24)}
+function devId(){let v=null;try{v=localStorage.getItem('ta1dev')}catch(e){}
+ if(!v){v=hex(crypto.getRandomValues(new Uint8Array(16)));try{localStorage.setItem('ta1dev',v)}catch(e){}}return v}
+async function dbGet(p){const r=await fetch(LOCK+p+'.json',{cache:'no-store'});if(!r.ok)throw new Error('db');return r.json()}
+async function dbPut(p,o){const r=await fetch(LOCK+p+'.json',{method:'PUT',body:JSON.stringify(o)});if(!r.ok)throw new Error('db');return r.json()}
+async function rawKey(pw,W){
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const kek=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(W.s),iterations:P.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(W.i)},kek,b64(W.k)));
+}
+let SESS=null;
+async function login(input){
+ try{const raw=await rawKey(input,P.a);ADMIN=true;SESS={r:raw,a:1};return raw}catch(e){}
+ ADMIN=false;
+ const code=input.toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(code.length!==12||!P.s[code.slice(0,4)])throw 'bad';
+ let raw;try{raw=await rawKey(code,P.s[code.slice(0,4)])}catch(e){throw 'bad'}
+ if(state()!=='open')throw 'time';
+ const lp=await lockPath(code),me=devId();let cur;
+ try{cur=await dbGet(lp);if(cur===null||cur.d===''){await dbPut(lp,{d:me,t:Date.now()});cur=await dbGet(lp)}}catch(e){throw 'net'}
+ if(!cur||cur.d!==me)throw 'other';
+ SESS={r:raw,a:0,lp};return raw;
+}
+function save(){try{(SESS.a?sessionStorage:localStorage).setItem('ta1hb',JSON.stringify({r:btoa(String.fromCharCode(...SESS.r)),a:SESS.a,lp:SESS.lp}))}catch(e){}}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function openBook(raw){
+ $('gate').style.display='none';$('app').style.display='block';$('load').style.display='block';$('load').textContent='கையேடு ஏற்றப்படுகிறது…';
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ const r=await fetch('hb.bin',{cache:'force-cache'});if(!r.ok)throw 'file';
+ const bin=new Uint8Array(await r.arrayBuffer());
+ const pdfBytes=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:bin.slice(0,12)},key,bin.slice(12)));
+ if(!window.pdfjsLib){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+ PDF=await pdfjsLib.getDocument({data:pdfBytes}).promise;
+ const first=await PDF.getPage(1);const vp=first.getViewport({scale:1});const ratio=vp.height/vp.width;
+ const box=$('pages');box.innerHTML='';
+ OBS=new IntersectionObserver(es=>{es.forEach(e=>{const d=e.target;if(e.isIntersecting){renderPg(d)}else{unrender(d)}})},{rootMargin:'120% 0px'});
+ for(let n=1;n<=PDF.numPages;n++){const d=document.createElement('div');d.className='pg';d.dataset.n=n;d.style.aspectRatio=(1/ratio).toFixed(4);d.innerHTML='<span class="n">'+n+'</span>';box.appendChild(d);OBS.observe(d)}
+ $('load').style.display='none';
+ window.addEventListener('scroll',curPage,{passive:true});curPage();
+}
+async function renderPg(d){if(d._busy||d.querySelector('canvas'))return;d._busy=true;try{
+ const pg=await PDF.getPage(+d.dataset.n);const w=d.clientWidth||600;const dpr=Math.min(window.devicePixelRatio||1,2);
+ const vp0=pg.getViewport({scale:1});const sc=(w*dpr)/vp0.width;const vp=pg.getViewport({scale:sc});
+ const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+ await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;d.insertBefore(c,d.firstChild)}catch(e){}d._busy=false}
+function unrender(d){const c=d.querySelector('canvas');if(c){c.width=0;c.height=0;c.remove()}}
+function curPage(){if(!PDF)return;const mid=window.innerHeight/2;let cur=1;document.querySelectorAll('.pg').forEach(d=>{if(d.getBoundingClientRect().top<=mid)cur=+d.dataset.n});$('pn').textContent='பக்கம் '+cur+' / '+PDF.numPages}
+$('gf').addEventListener('submit',async e=>{
+ e.preventDefault();const pw=$('pw').value.trim();if(!pw)return;
+ $('go').disabled=true;$('err').textContent='சரிபார்க்கிறது…';
+ try{const raw=await login(pw);save();$('pw').value='';await openBook(raw)}
+ catch(x){$('err').textContent=x==='time'?'இன்னும் திறக்கவில்லை / நேரம் முடிந்தது':x==='net'?'போனைச் சரிபார்க்க இணையம் தேவை – மீண்டும் முயலுங்கள்':x==='other'?'இந்தக் குறியீடு வேறு போனில் பதிவாகிவிட்டது. குழு நிர்வாகியிடம் மீட்டமைக்கச் சொல்லுங்கள்.':x==='file'?'கையேடு ஏற்ற முடியவில்லை – மீண்டும் முயலுங்கள்':'குறியீடு தவறு';
+  if(x!=='bad'&&x!=='time'&&x!=='net'&&x!=='other'&&x!=='file'){console.error(x)}
+  $('go').disabled=false;$('app').style.display='none';$('gate').style.display='flex'}
+});
+(async function restore(){let s=null;try{s=JSON.parse(localStorage.getItem('ta1hb')||sessionStorage.getItem('ta1hb')||'null')}catch(e){}if(!s)return;
+ try{const raw=Uint8Array.from(atob(s.r),c=>c.charCodeAt(0));
+  if(s.a){ADMIN=true;SESS={r:raw,a:1}}
+  else{if(state()!=='open')throw 0;const cur=await dbGet(s.lp);if(!cur||cur.d!==devId())throw 0;ADMIN=false;SESS={r:raw,a:0,lp:s.lp}}
+  await openBook(raw)}catch(e){forget();ADMIN=false;$('app').style.display='none';$('gate').style.display='flex'}})();
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if((e.ctrlKey||e.metaKey)&&['s','p','c','a','u'].includes(e.key.toLowerCase()))e.preventDefault()});
+['copy','cut','dragstart'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+document.addEventListener('selectstart',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});
+</script></body></html>
