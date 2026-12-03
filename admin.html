@@ -168,13 +168,14 @@ function paintAuto(){document.getElementById('auto').textContent=AUTO?'🔊 த�
 function autoRead(){const c=list[i];if(!c)return;const b=card.classList.contains('flip');autoSpeak(b?c.back:c.front,b?'bc':'fc')}
 function textOf(h){const e=document.createElement('div');e.innerHTML=h;return (e.innerText||e.textContent||'')}
 window._gest=false;window.addEventListener('pointerdown',()=>{window._gest=true},{once:true,capture:true});
-function showSnd(){document.getElementById('snd').style.display='block'}
+const NOSND='🔊 ஒலி தொடங்கவில்லை. மீண்டும் முயல இங்கே தொடவும். அப்படியும் ஒலி இல்லையெனில் இந்த போனில் தமிழ் குரல் இல்லை (Settings → Text-to-speech).';
+function showSnd(m){const s=document.getElementById('snd');s.textContent=m||'🔊 ஒலியை இயக்க இங்கே தொடவும்';s.style.display='block'}
 document.getElementById('snd').onclick=function(){this.style.display='none';try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}if(AUTO)autoRead()};
 function autoSpeak(html,id){if(!window._gest){showSnd();return}speakText(textOf(html),document.querySelector('.spk[data-s='+id+']'))}
 function speakText(text,btn){
  if(!('speechSynthesis' in window))return;
  const parts=text.replace(/\s+/g,' ').trim().split(/(?<=[.?!:;])(?<!\b[A-Z]\.)\s+/).filter(Boolean);if(!parts.length)return;
- const run=()=>{if(btn)btn.textContent='⏹ நிறுத்து';parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);u.lang='ta-IN';u.rate=.9;if(VCHOICE)u.voice=VCHOICE;
+ const run=()=>{if(btn)btn.textContent='⏹ நிறுத்து';let st=false;const tm=setTimeout(()=>{if(!st)showSnd(NOSND)},2500);parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);u.lang='ta-IN';u.rate=.9;if(VCHOICE)u.voice=VCHOICE;if(k===0)u.onstart=()=>{st=true;clearTimeout(tm);document.getElementById('snd').style.display='none'};
   if(k===parts.length-1){u.onend=()=>{if(btn)btn.textContent='🔊 கேள்'}}
   u.onerror=ev=>{if(btn)btn.textContent='🔊 கேள்';if(ev&&ev.error==='not-allowed')showSnd()};speechSynthesis.speak(u)})};
  const busy=speechSynthesis.speaking||speechSynthesis.pending;stopSpeak();if(busy)setTimeout(run,80);else run()}
