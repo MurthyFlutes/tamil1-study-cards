@@ -163,7 +163,7 @@ function show(anim){stopSpeak();const c=list[i];if(!c)return;card.classList.remo
  if(anim){setTimeout(go,200)}else go()}
 function step(n){if(LIVE&&!ADMIN)return;const k=i+n;if(k<0||k>=list.length)return;i=k;show(true)}
 function flip(){if(LIVE&&!ADMIN)return;stopSpeak();card.classList.toggle('flip');if(AUTO)autoRead();if(ADMIN&&ADMLIVE)pushLive(true)}
-let AUTO=true;try{AUTO=localStorage.getItem('ta1auto')!=='0'}catch(e){}
+let AUTO=true;
 function paintAuto(){document.getElementById('auto').textContent=AUTO?'🔊 தானியங்கி: இயக்கம்':'🔊 தானியங்கி: நிறுத்தம்'}
 function autoRead(){const c=list[i];if(!c)return;const b=card.classList.contains('flip');autoSpeak(b?c.back:c.front,b?'bc':'fc')}
 function textOf(h){const e=document.createElement('div');e.innerHTML=h;return (e.innerText||e.textContent||'')}
