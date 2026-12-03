@@ -55,7 +55,7 @@ footer{text-align:center;font-size:11px;color:#777;padding:0 8px 8px}
 </form></div><div id="app">
 <header><b id="dt"></b><small>படிப்புக் குழு · அட்டையைத் தொட்டால் திரும்பும்</small><button id="lv" style="display:none;position:absolute;left:8px;top:8px;border:0;border-radius:12px;padding:4px 10px;font-weight:700">▶ நேரலை தொடங்கு</button><button id="adm" style="display:none;position:absolute;right:8px;top:8px;border:0;border-radius:12px;padding:4px 10px;font-weight:700">Admin</button></header>
 <div id="admbox" style="display:none;position:fixed;inset:0;background:#fffaf4;z-index:9;overflow:auto;padding:12px;font-size:13px;-webkit-user-select:text;user-select:text"></div>
-<div id="wait"><div>⏳ அட்டைகள் இப்போது திறந்திருக்கவில்லை.<br>குறிப்பிட்ட நேரத்தில் இந்தப் பக்கம் தானாகத் திறக்கும்.<div id="win2" style="font-size:14px;color:#1f4e79;margin-top:14px;font-weight:600"></div><a id="gl" style="display:block;margin-top:26px;font-size:12px;color:#777;font-weight:400;text-decoration:underline;cursor:pointer">குழுத் தலைவர் உள்நுழைவு</a></div></div><div id="live" style="display:none;background:#b3261e;color:#fff;text-align:center;font-size:13px;padding:5px;font-weight:700">🔴 நேரலை அமர்வு – அட்டைகளைக் குழுத் தலைவர் இயக்குகிறார்</div><div class="tabs" id="papers"></div>
+<div id="wait"><div>⏳ அட்டைகள் இப்போது திறந்திருக்கவில்லை.<br>குறிப்பிட்ட நேரத்தில் இந்தப் பக்கம் தானாகத் திறக்கும்.<div id="win2" style="font-size:14px;color:#1f4e79;margin-top:14px;font-weight:600"></div><a id="gl" style="display:block;margin-top:26px;font-size:12px;color:#777;font-weight:400;text-decoration:underline;cursor:pointer">குழுத் தலைவர் உள்நுழைவு</a></div></div><div id="live" style="display:none;background:#b3261e;color:#fff;text-align:center;font-size:13px;padding:5px;font-weight:700">🔴 நேரலை அமர்வு – அட்டைகளைக் குழுத் தலைவர் இயக்குகிறார்</div><div id="snd" style="display:none;background:#1f4e79;color:#fff;text-align:center;padding:8px;font-weight:700;font-size:14px;cursor:pointer">🔊 ஒலியை இயக்க இங்கே தொடவும்</div><div class="tabs" id="papers"></div>
 <div class="tabs" id="tabs"></div>
 <div class="stage"><div class="card" id="card">
  <div class="face front"><div class="tag"><span id="ft"></span><span><button class="spk" data-s="fc">🔊 கேள்</button>வினா</span></div><div class="content" id="fc"></div><div class="hint">தொட்டு விடையைப் பார்க்க</div></div>
@@ -71,7 +71,7 @@ const LABEL={'அ':'பிரிவு அ','ஆ':'பிரிவு ஆ','இ'
 let ADMIN=false,DECKS=[],d=0,sec='all',list=[],i=0;
 const $=id=>document.getElementById(id),card=$('card');
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const START=Date.parse('2026-12-01T00:00:00+05:30'),END=Date.parse('2026-12-04T07:30:00+05:30');
+const START=Date.parse('2026-12-01T00:00:00+05:30'),END=Date.parse('2026-12-05T07:30:00+05:30');
 let off=0;const now=()=>Date.now()+off;
 const fmt=t=>new Date(t).toLocaleString('ta-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',hour12:true});
 function state(){const n=now();return n<START?'early':n>=END?'late':'open'}
@@ -159,13 +159,25 @@ function papers(){const t=$('papers');t.innerHTML='';DECKS.forEach((k,n)=>{const
 function loadDeck(n){d=n;sec='all';list=DECKS[d].cards.slice();i=0;$('dt').textContent='தமிழ் – I · '+DECKS[d].deck;papers();tabs();show(false)}
 function tabs(){const t=$('tabs');t.innerHTML='';Object.keys(SECS).filter(k=>k==='all'?DECKS[d].cards.some(c=>c.sec!=='அ'):DECKS[d].cards.some(c=>c.sec===k)).forEach(k=>{const b=document.createElement('button');b.textContent=SECS[k];if(k===sec)b.className='on';b.onclick=()=>{sec=k;list=k==='all'?DECKS[d].cards.slice():DECKS[d].cards.filter(c=>c.sec===k);i=0;tabs();show(false)};t.appendChild(b)})}
 function show(anim){stopSpeak();const c=list[i];if(!c)return;card.classList.remove('flip');
- const go=()=>{$('ft').textContent=$('bt').textContent=LABEL[c.sec]+' · '+c.no;$('fc').innerHTML=c.front;$('bc').innerHTML=c.back;$('bc').scrollTop=0;$('pos').textContent=(i+1)+' / '+list.length;$('prev').disabled=i===0;$('next').disabled=i===list.length-1;if(AUTO)autoRead();if(ADMIN&&ADMLIVE)pushLive(true)};
+ const go=()=>{$('ft').textContent=$('bt').textContent=LABEL[c.sec]+' · '+c.no;$('fc').innerHTML=c.front;$('bc').innerHTML=c.back;$('bc').scrollTop=0;$('pos').textContent=(i+1)+' / '+list.length;$('prev').disabled=i===0;$('next').disabled=i===list.length-1;if(ADMIN&&ADMLIVE)pushLive(true)};if(AUTO)autoSpeak(c.front,'fc');
  if(anim){setTimeout(go,200)}else go()}
 function step(n){if(LIVE&&!ADMIN)return;const k=i+n;if(k<0||k>=list.length)return;i=k;show(true)}
 function flip(){if(LIVE&&!ADMIN)return;stopSpeak();card.classList.toggle('flip');if(AUTO)autoRead();if(ADMIN&&ADMLIVE)pushLive(true)}
 let AUTO=true;try{AUTO=localStorage.getItem('ta1auto')!=='0'}catch(e){}
 function paintAuto(){document.getElementById('auto').textContent=AUTO?'🔊 தானியங்கி: இயக்கம்':'🔊 தானியங்கி: நிறுத்தம்'}
-function autoRead(){const k=card.classList.contains('flip')?'bc':'fc';speak(k,document.querySelector('.spk[data-s='+k+']'))}
+function autoRead(){const c=list[i];if(!c)return;const b=card.classList.contains('flip');autoSpeak(b?c.back:c.front,b?'bc':'fc')}
+function textOf(h){const e=document.createElement('div');e.innerHTML=h;return (e.innerText||e.textContent||'')}
+window._gest=false;window.addEventListener('pointerdown',()=>{window._gest=true},{once:true,capture:true});
+function showSnd(){document.getElementById('snd').style.display='block'}
+document.getElementById('snd').onclick=function(){this.style.display='none';try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}if(AUTO)autoRead()};
+function autoSpeak(html,id){if(!window._gest){showSnd();return}speakText(textOf(html),document.querySelector('.spk[data-s='+id+']'))}
+function speakText(text,btn){
+ if(!('speechSynthesis' in window))return;
+ const parts=text.replace(/\s+/g,' ').trim().split(/(?<=[.?!:;])(?<!\b[A-Z]\.)\s+/).filter(Boolean);if(!parts.length)return;
+ const run=()=>{if(btn)btn.textContent='⏹ நிறுத்து';parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);u.lang='ta-IN';u.rate=.9;if(VCHOICE)u.voice=VCHOICE;
+  if(k===parts.length-1){u.onend=()=>{if(btn)btn.textContent='🔊 கேள்'}}
+  u.onerror=ev=>{if(btn)btn.textContent='🔊 கேள்';if(ev&&ev.error==='not-allowed')showSnd()};speechSynthesis.speak(u)})};
+ const busy=speechSynthesis.speaking||speechSynthesis.pending;stopSpeak();if(busy)setTimeout(run,80);else run()}
 document.getElementById('auto').onclick=()=>{AUTO=!AUTO;try{localStorage.setItem('ta1auto',AUTO?'1':'0')}catch(e){}paintAuto();stopSpeak();if(AUTO)autoRead()};paintAuto();
 const VLANG='ta',VNOTE='இந்த போனில் தமிழ் குரல் இல்லை – ஒலி சரியாக இருக்காது.';
 let VOICES=[],VCHOICE=null;
@@ -182,10 +194,8 @@ try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}loadVoices();
 function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.spk').forEach(b=>b.textContent='🔊 கேள்')}
 function speak(id,btn){if(!('speechSynthesis' in window)){alert('இந்த போனில் ஒலி ஆதரவு இல்லை');return}
  if(!VOICES.length&&!window._vn){window._vn=1;alert(VNOTE)}
- if(btn.textContent.indexOf('நிறுத்து')>-1){stopSpeak();return}stopSpeak();
- const parts=document.getElementById(id).innerText.replace(/\s+/g,' ').trim().split(/(?<=[.?!:;])\s+/).filter(Boolean);if(!parts.length)return;
- btn.textContent='⏹ நிறுத்து';
- parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);u.lang='ta-IN';u.rate=.9;if(VCHOICE)u.voice=VCHOICE;if(k===parts.length-1){u.onend=u.onerror=()=>{btn.textContent='🔊 கேள்'}}speechSynthesis.speak(u)})}
+ if(btn.textContent.indexOf('நிறுத்து')>-1){stopSpeak();return}
+ speakText(document.getElementById(id).innerText,btn)}
 document.querySelectorAll('.spk').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();speak(b.dataset.s,b)}));
 card.addEventListener('click',flip);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
